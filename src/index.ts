@@ -233,6 +233,28 @@ joplin.plugins.register({
       }
     });
 
+    // Commands: tabsMoveFirst / tabsMoveLast
+    // Reorder directly without opening another note or changing selection.
+    for (const endpoint of ['First', 'Last']) {
+      await COMMANDS.register({
+        name: `tabsMove${endpoint}`,
+        label: `Move active Tab to ${endpoint.toLowerCase()} position`,
+        iconName: endpoint === 'First' ? 'fas fa-fast-backward' : 'fas fa-fast-forward',
+        enabledCondition: 'oneNoteSelected',
+        execute: async () => {
+          if (tabs.length === 0) return;
+          const selectedNote: any = await WORKSPACE.selectedNote();
+          if (!selectedNote) return;
+
+          const sourceIndex: number = tabs.indexOf(selectedNote.id);
+          const targetIndex: number = endpoint === 'First' ? 0 : tabs.length - 1;
+          if (sourceIndex < 0 || sourceIndex === targetIndex) return;
+          await tabs.moveWithIndex(sourceIndex, targetIndex);
+          await panel.updateWebview();
+        }
+      });
+    }
+
     // Command: tabsSwitchLastActive
     // Desc: Switch to last active tab
     await COMMANDS.register({
@@ -277,6 +299,27 @@ joplin.plugins.register({
         // updateWebview() is called from onNoteSelectionChange event
       }
     });
+
+    // Commands: tabsSwitchFirst / tabsSwitchLast
+    // Open the endpoint directly, without visiting intermediate notes.
+    for (const endpoint of ['First', 'Last']) {
+      await COMMANDS.register({
+        name: `tabsSwitch${endpoint}`,
+        label: `Switch to ${endpoint.toLowerCase()} Tab`,
+        iconName: endpoint === 'First' ? 'fas fa-fast-backward' : 'fas fa-fast-forward',
+        enabledCondition: 'oneNoteSelected',
+        execute: async () => {
+          if (tabs.length === 0) return;
+          const selectedNote: any = await WORKSPACE.selectedNote();
+          if (!selectedNote) return;
+
+          const target = tabs.get(endpoint === 'First' ? 0 : tabs.length - 1);
+          if (target.id === selectedNote.id) return;
+          await COMMANDS.execute('openNote', target.id);
+          // updateWebview() is called from onNoteSelectionChange event
+        }
+      });
+    }
 
     // Command: tabsClear
     // Desc: Remove all pinned tabs
@@ -336,12 +379,28 @@ joplin.plugins.register({
         label: 'Switch to right Tab'
       },
       {
+        commandName: 'tabsSwitchFirst',
+        label: 'Switch to first Tab'
+      },
+      {
+        commandName: 'tabsSwitchLast',
+        label: 'Switch to last Tab'
+      },
+      {
         commandName: 'tabsMoveLeft',
         label: 'Move active Tab left'
       },
       {
         commandName: 'tabsMoveRight',
         label: 'Move active Tab right'
+      },
+      {
+        commandName: 'tabsMoveFirst',
+        label: 'Move active Tab to first position'
+      },
+      {
+        commandName: 'tabsMoveLast',
+        label: 'Move active Tab to last position'
       },
       {
         commandName: 'tabsClear',

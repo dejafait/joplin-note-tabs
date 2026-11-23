@@ -1,5 +1,7 @@
 # Joplin Note Tabs
 
+This fork adds four endpoint commands to [upstream Note Tabs](https://github.com/benji300/joplin-note-tabs): switch directly to the first/last tab, or move the active tab to the first/last position. Switching skips intermediate notes; moving preserves the active note and the relative order of all other tabs. Commands are available immediately in **Tools > Tabs**, the command palette, and keyboard shortcut settings. No setting needs to be enabled.
+
 Note Tabs is a plugin to extend the UX and UI of [Joplin's](https://joplinapp.org/) desktop application.
 
 It allows to open several notes at once in tabs and pin them to be kept open.
@@ -93,8 +95,12 @@ This plugin provides additional commands as described in the following table.
 | Switch to last active Tab | `tabsSwitchLastActive` | Switch to the last active tab, i.e. to previous selected note.                                | `Tools>Tabs`, `Command palette`                                     |
 | Switch to left Tab        | `tabsSwitchLeft`       | Switch to the left tab next to the active, i.e. select the left note.                         | `Tools>Tabs`, `Command palette`                                     |
 | Switch to right Tab       | `tabsSwitchRight`      | Switch to the right tab next to the active, i.e. select the right note.                       | `Tools>Tabs`, `Command palette`                                     |
+| Switch to first Tab       | `tabsSwitchFirst`      | Select the first tab directly, without visiting intermediate notes.                          | `Tools>Tabs`, `Command palette`                                     |
+| Switch to last Tab        | `tabsSwitchLast`       | Select the last tab directly, without visiting intermediate notes.                           | `Tools>Tabs`, `Command palette`                                     |
 | Move active Tab left      | `tabsMoveLeft`         | Move active tab one position to the left.                                                     | `Tools>Tabs`, `Command palette`                                     |
 | Move active Tab right     | `tabsMoveRight`        | Move active tab one position to the right.                                                    | `Tools>Tabs`, `Command palette`                                     |
+| Move active Tab to first position | `tabsMoveFirst` | Move the active tab directly to the first position without changing the selected note. | `Tools>Tabs`, `Command palette` |
+| Move active Tab to last position | `tabsMoveLast` | Move the active tab directly to the last position without changing the selected note. | `Tools>Tabs`, `Command palette` |
 | Remove all pinned Tabs    | `tabsClear`            | Remove all pinned tabs. In case no note is selected, the tabs list might be empty afterwards. | `Tools>Tabs`, `Command palette`                                     |
 | Toggle Tabs visibility    | `tabsToggleVisibility` | Toggle panel visibility.                                                                      | `Tools>Tabs`, `Command palette`                                     |
 
